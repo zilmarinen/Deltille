@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased]
+
+- Add DocC documentation for the public API
+  - Add `Documentation.docc` catalog with articles for the coordinate system, scale hierarchy, rotation and footprints
+  - Add doc comments with usage examples, input parameters and return types to all public types and members
+
 ## [0.4.0](https://github.com/zilmarinen/Deltille/releases/tag/0.4.0) (2026-11-28)
 
 - Promote `Coordinate` to a protocol
