@@ -12,6 +12,7 @@ import Foundation
 
 extension Vector: @retroactive Identifiable {
     
+    /// A stable string representation of the vector, formatted as `[x, y, z]`.
     public var id: String {
         
         "[\(x), \(y), \(z)]"
@@ -20,6 +21,14 @@ extension Vector: @retroactive Identifiable {
 
 public extension Vector {
     
+    /// The midpoint between this vector and another.
+    ///
+    /// - Parameter lhs: The vector to find the midpoint with.
+    /// - Returns: The vector at the midpoint of the two.
+    ///
+    /// ```swift
+    /// let midpoint = Vector(0, 0, 0).mid(Vector(2, 0, 2)) // Vector(1, 0, 1)
+    /// ```
     func mid(_ lhs: Self) -> Self {
         
         lerp(lhs, 0.5)
@@ -30,6 +39,19 @@ public extension Vector {
 
 public extension Vector {
     
+    /// Creates a world-space vector from a hexagon lattice vertex.
+    ///
+    /// The vertex is projected onto the `xz` plane of a flat-topped hexagonal lattice, with
+    /// `y` set to zero.
+    ///
+    /// ```swift
+    /// let vertex = Hexagon.Vertex(1, 0, -1)
+    /// let vector = Vector(vertex, 1.0)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - vertex: The lattice vertex to convert.
+    ///   - lattice: The size of a single tile in world space. Defaults to `1.0`.
     init(_ vertex: Hexagon.Vertex,
          _ lattice: Double = 1.0) {
         
@@ -47,6 +69,19 @@ public extension Vector {
 
 public extension Vector {
     
+    /// Creates a world-space vector from a triangle lattice vertex.
+    ///
+    /// The vertex is projected onto the `xz` plane of a triangular lattice, with `y` set to
+    /// zero.
+    ///
+    /// ```swift
+    /// let vertex = Triangle.Vertex(1, 0, 0)
+    /// let vector = Vector(vertex, 1.0)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - vertex: The lattice vertex to convert.
+    ///   - lattice: The size of a single tile in world space. Defaults to `1.0`.
     init(_ vertex: Triangle.Vertex,
          _ lattice: Double = 1.0) {
         
