@@ -796,15 +796,13 @@ public extension Hexagon {
         //
         
         /// A triangular division of the hexagon.
-        public enum Division: CaseIterable,
-            Sendable {
+        public enum Division: CaseIterable, Sendable {
             
             case d0, d1, d2, d3, d4, d5
         }
         
         /// A vertex of the hexagon stencil.
-        public enum Vertex: CaseIterable,
-            Sendable {
+        public enum Vertex: CaseIterable, Sendable {
             
             case v0, v1, v2, v3, v4, v5
             case center
@@ -891,26 +889,35 @@ public extension Hexagon {
     
     /// The stencil of the hexagon at a given scale.
     ///
-    /// - Parameter scale: The scale to stencil the hexagon at.
+    /// - Parameters:
+    ///   - scale: The scale to stencil the hexagon at.
+    ///   - lattice: The size of a single tile in world space. Defaults to `1.0`.
     /// - Returns: The subdivided geometric representation of the hexagon.
     ///
     /// ```swift
-    /// let stencil = hexagon.stencil(.chunk)
+    /// let stencil = hexagon.stencil(.chunk, 1.0)
     /// ```
-    func stencil(_ scale: Scale) -> Stencil {
+    func stencil(_ scale: Scale,
+                 _ lattice: Double = 1.0) -> Stencil {
         
         .init(v0: .init(vertex(.c0,
-                               scale)),
+                               scale),
+                        lattice),
               v1: .init(vertex(.c1,
-                               scale)),
+                               scale),
+                        lattice),
               v2: .init(vertex(.c2,
-                               scale)),
+                               scale),
+                        lattice),
               v3: .init(vertex(.c3,
-                               scale)),
+                               scale),
+                        lattice),
               v4: .init(vertex(.c4,
-                               scale)),
+                               scale),
+                        lattice),
               v5: .init(vertex(.c5,
-                               scale)))
+                               scale),
+                        lattice))
     }
 }
 

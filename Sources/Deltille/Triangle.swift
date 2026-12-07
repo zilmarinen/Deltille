@@ -761,15 +761,13 @@ public extension Triangle {
         //
         
         /// A triangular division of the triangle.
-        public enum Division: CaseIterable,
-            Sendable {
+        public enum Division: CaseIterable, Sendable {
             
             case d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14, d15
         }
         
         /// A vertex of the triangle stencil.
-        public enum Vertex: CaseIterable,
-            Sendable {
+        public enum Vertex: CaseIterable, Sendable {
             
             case v0, v1, v2
             case v5, v7, v13
@@ -897,20 +895,26 @@ public extension Triangle {
     
     /// The stencil of the triangle at a given scale.
     ///
-    /// - Parameter scale: The scale to stencil the triangle at.
-    /// - Returns: The subdivided geometric representation of the triangle.
+    /// - Parameters:
+    ///   - scale: The scale to stencil the triangle at.
+    ///   - lattice: The size of a single tile in world space. Defaults to `1.0`.
+    /// - Returns: The subdivided geometric representation of the triangle at the given lattice size.
     ///
     /// ```swift
-    /// let stencil = triangle.stencil(.chunk)
+    /// let stencil = triangle.stencil(.chunk, 1.0)
     /// ```
-    func stencil(_ scale: Scale) -> Stencil {
+    func stencil(_ scale: Scale,
+                 _ lattice: Double = 1.0) -> Stencil {
         
         let v0 = Vector(vertex(.c0,
-                               scale))
+                               scale),
+                        lattice)
         let v1 = Vector(vertex(.c1,
-                               scale))
+                               scale),
+                        lattice)
         let v2 = Vector(vertex(.c2,
-                               scale))
+                               scale),
+                        lattice)
         
         return .init(v0: v0,
                      v1: v1,

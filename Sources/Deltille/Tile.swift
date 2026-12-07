@@ -220,13 +220,16 @@ public protocol Tile: Coordinate, Rotatable {
     
     /// The stencil of the tile at a given scale.
     ///
-    /// - Parameter scale: The scale to stencil the tile at.
+    /// - Parameters:
+    ///   - scale: The scale to stencil the tile at.
+    ///   - lattice: The size of a single tile in world space. Defaults to `1.0`.
     /// - Returns: The subdivided geometric representation of the tile.
     ///
     /// ```swift
-    /// let stencil = hexagon.stencil(.tile)
+    /// let stencil = hexagon.stencil(.tile, 1.0)
     /// ```
-    func stencil(_ scale: Scale) -> ST
+    func stencil(_ scale: Scale,
+                 _ lattice: Double) -> ST
 }
 
 public extension Tile {
