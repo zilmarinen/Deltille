@@ -706,21 +706,21 @@ public extension Triangle {
                 
                 guard triangle.isPointy == pointy else { continue }
                 
-                vertices.insert(.init(triangle.x,
-                                      triangle.y - (pointy ? 0 : 1),
-                                      triangle.z + (pointy ? 1 : 0)))
+                vertices.insert(.init(triangle.x + (pointy ? 0 : 1),
+                                      triangle.y,
+                                      triangle.z + 1))
                 
                 guard row == (rows - 1) else { continue }
                 
-                vertices.insert(.init(triangle.x,
-                                      triangle.y + (pointy ? 1 : 0),
-                                      triangle.z - (pointy ? 0 : 1)))
+                vertices.insert(.init(triangle.x + (pointy ? 0 : 1),
+                                      triangle.y + 1,
+                                      triangle.z))
                 
                 guard column == columns else { continue }
                 
-                vertices.insert(.init(triangle.x + (pointy ? 1 : -1),
-                                      triangle.y,
-                                      triangle.z))
+                vertices.insert(.init(triangle.x + (pointy ? 1 : 0),
+                                      triangle.y + (pointy ? 0 : 1),
+                                      triangle.z + (pointy ? 0 : 1)))
             }
         }
         
