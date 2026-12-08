@@ -7,6 +7,7 @@
 - [Features](#features)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Documentation](#documentation)
 - [Examples](#examples)
 - [Credits](#credits)
 - [License](#license)
@@ -162,6 +163,17 @@ let rotated = footprint.rotate(.init(-1))
 
 let perimeter = rotated.perimeter(1)
 ```
+
+## Documentation
+
+The public API is documented with [DocC](https://www.swift.org/documentation/docc/). Doc comments on every public type and method include usage examples, input parameters and return types, and the `Sources/Deltille/Documentation.docc` catalog organizes the documentation into topics:
+
+- **Coordinate System** — grid space invariants, lattice conventions and world-space conversions
+- **Scale Hierarchy** — scales, scale transposition, sieves and stencils
+- **Rotation** — turn-based rotation for tiles and footprints
+- **Footprints** — collections of tiles anchored at an origin
+
+To generate the documentation, add the [DocC plugin](https://github.com/apple/swift-docc-plugin) to your `Package.swift` and run `swift package generate-documentation`.
 
 ## Examples
 

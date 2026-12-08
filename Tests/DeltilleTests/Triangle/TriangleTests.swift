@@ -544,7 +544,7 @@ struct TriangleTests {
     @Test
     func pointyTileSieve() {
         
-        let triangle = Triangle.zero
+        let triangle = Triangle(2, -1, -1)
         let sieve = triangle.sieve(.tile)
         
         #expect(sieve.origin == triangle)
@@ -553,12 +553,13 @@ struct TriangleTests {
         #expect(sieve.tiles.count == 1)
         #expect(sieve.vertices.count == 3)
         #expect(sieve.tiles.contains(triangle))
+        #expect(sieve.vertices.isSuperset(of: triangle.vertices(.tile)))
     }
     
     @Test
     func flatTileSieve() {
         
-        let triangle = Triangle.zero
+        let triangle = Triangle(-1, -1, 1)
         let sieve = triangle.sieve(.tile)
         
         #expect(sieve.origin == triangle)
@@ -567,44 +568,115 @@ struct TriangleTests {
         #expect(sieve.tiles.count == 1)
         #expect(sieve.vertices.count == 3)
         #expect(sieve.tiles.contains(triangle))
+        #expect(sieve.vertices.isSuperset(of: triangle.vertices(.tile)))
     }
     
     @Test
     func pointyChunkSieve() {
         
-        let triangle = Triangle.zero
+        let triangle = Triangle(2, -1, -1)
         let sieve = triangle.sieve(.chunk)
         let tile = triangle.transpose(.chunk,
                                       .tile)
         
+        let tiles: Set<Triangle> = [.init(7, -5, -2),
+                                    .init(7, -5, -3),
+                                    .init(7, -4, -3),
+                                    .init(7, -4, -4),
+                                    .init(7, -3, -4),
+                                    .init(7, -3, -5),
+                                    .init(7, -2, -5),
+                                    .init(8, -5, -3),
+                                    .init(8, -5, -4),
+                                    .init(8, -4, -4),
+                                    .init(8, -4, -5),
+                                    .init(8, -3, -5),
+                                    .init(9, -5, -4),
+                                    .init(9, -5, -5),
+                                    .init(9, -4, -5),
+                                    .init(10, -5, -5)]
+        
+        let vertices: Set<Triangle.Vertex> = [.init(7, -5, -1),
+                                              .init(7, -4, -2),
+                                              .init(7, -3, -3),
+                                              .init(7, -2, -4),
+                                              .init(7, -1, -5),
+                                              .init(8, -5, -2),
+                                              .init(8, -4, -3),
+                                              .init(8, -3, -4),
+                                              .init(8, -2, -5),
+                                              .init(9, -5, -3),
+                                              .init(9, -4, -4),
+                                              .init(9, -3, -5),
+                                              .init(10, -5, -4),
+                                              .init(10, -4, -5),
+                                              .init(11, -5, -5)]
+        
         #expect(sieve.origin == triangle)
         
         #expect(sieve.scale == .chunk)
-        #expect(sieve.tiles.count == 16)
-        #expect(sieve.vertices.count == 15)
+        #expect(sieve.tiles.count == tiles.count)
+        #expect(sieve.vertices.count == vertices.count)
         #expect(sieve.tiles.contains(tile))
+        #expect(sieve.tiles.isSuperset(of: tiles))
+        #expect(sieve.vertices.isSuperset(of: vertices))
     }
     
     @Test
     func flatChunkSieve() {
         
-        let triangle = Triangle.zero
+        let triangle = Triangle(-1, -1, 1)
         let sieve = triangle.sieve(.chunk)
         let tile = triangle.transpose(.chunk,
                                       .tile)
         
+        let tiles: Set<Triangle> = [.init(-2, -5, 6),
+                                    .init(-2, -4, 6),
+                                    .init(-2, -4, 5),
+                                    .init(-2, -3, 5),
+                                    .init(-2, -3, 4),
+                                    .init(-2, -2, 4),
+                                    .init(-2, -2, 3),
+                                    .init(-3, -4, 6),
+                                    .init(-3, -3, 6),
+                                    .init(-3, -3, 5),
+                                    .init(-3, -2, 5),
+                                    .init(-3, -2, 4),
+                                    .init(-4, -3, 6),
+                                    .init(-4, -2, 6),
+                                    .init(-4, -2, 5),
+                                    .init(-5, -2, 6)]
+        
+        let vertices: Set<Triangle.Vertex> = [.init(-1, -5, 7),
+                                              .init(-1, -4, 6),
+                                              .init(-1, -3, 5),
+                                              .init(-1, -2, 4),
+                                              .init(-1, -1, 3),
+                                              .init(-2, -4, 7),
+                                              .init(-2, -3, 6),
+                                              .init(-2, -2, 5),
+                                              .init(-2, -1, 4),
+                                              .init(-3, -3, 7),
+                                              .init(-3, -2, 6),
+                                              .init(-3, -1, 5),
+                                              .init(-4, -2, 7),
+                                              .init(-4, -1, 6),
+                                              .init(-5, -1, 7)]
+        
         #expect(sieve.origin == triangle)
         
         #expect(sieve.scale == .chunk)
-        #expect(sieve.tiles.count == 16)
-        #expect(sieve.vertices.count == 15)
+        #expect(sieve.tiles.count == tiles.count)
+        #expect(sieve.vertices.count == vertices.count)
         #expect(sieve.tiles.contains(tile))
+        #expect(sieve.tiles.isSuperset(of: tiles))
+        #expect(sieve.vertices.isSuperset(of: vertices))
     }
     
     @Test
     func pointyRegionSieve() {
         
-        let triangle = Triangle.zero
+        let triangle = Triangle(2, -1, -1)
         let sieve = triangle.sieve(.region)
         let tile = triangle.transpose(.region,
                                       .tile)
@@ -620,7 +692,7 @@ struct TriangleTests {
     @Test
     func flatRegionSieve() {
         
-        let triangle = Triangle.zero
+        let triangle = Triangle(-1, -1, 1)
         let sieve = triangle.sieve(.region)
         let tile = triangle.transpose(.region,
                                       .tile)
