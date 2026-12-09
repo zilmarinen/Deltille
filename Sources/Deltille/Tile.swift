@@ -100,6 +100,22 @@ public protocol Tile: Coordinate, Rotatable {
                   _ scale: Scale,
                   _ lattice: Double) -> Bool
     
+    /// The centre of the tile in world space at the given scale.
+    ///
+    /// The centre is relative to the space the tile is parented to: tiles and regions sit
+    /// directly in world space, while chunks are parented to the region that contains them.
+    ///
+    /// - Parameters:
+    ///   - scale: The scale of the tile.
+    ///   - lattice: The size of a single tile in world space.
+    /// - Returns: The centre of the tile in world space.
+    ///
+    /// ```swift
+    /// let center = hexagon.center(.tile, 1.0)
+    /// ```
+    func center(_ scale: Scale,
+                _ lattice: Double) -> Vector
+    
     /// All tiles within a distance of the tile.
     ///
     /// - Parameter radius: The radius of the disc in tiles.
@@ -338,6 +354,46 @@ public extension Tile {
         }
         
         return nil
+    }
+    
+    /// The centre of the tile in world space at the given scale.
+    ///
+    /// This is the default implementation of ``center(_:_:)``. The centre is relative to the
+    /// space the tile is parented to: tiles and regions sit directly in world space, while
+    /// chunks are parented to the region that contains them.
+    ///
+    /// - Parameters:
+    ///   - scale: The scale of the tile. Defaults to ``Scale/default``.
+    ///   - lattice: The size of a single tile in world space. Defaults to `1.0`.
+    /// - Returns: The centre of the tile in world space.
+    ///
+    /// ```swift
+    /// let center = hexagon.center(.tile)
+    /// ```
+    func center(_ scale: Scale = .default,
+                _ lattice: Double = 1.0) -> Vector {
+        
+        switch scale {
+            
+        case .tile:
+            
+            // tiles are in world space
+            return vertex.vector(lattice)
+            
+        case .chunk:
+            
+            // chunks are parented to the region
+            let origin = transpose(.chunk, .tile)
+            let parent = transpose(.chunk, .region)
+            let offset = parent.transpose(.region, .tile)
+            
+            return origin.vertex.vector(lattice) - offset.vertex.vector(lattice)
+            
+        case .region:
+            
+            // regions are in world space
+            return transpose(.region, .tile).vertex.vector(lattice)
+        }
     }
     
     /// The lattice vertices at every corner of the tile.

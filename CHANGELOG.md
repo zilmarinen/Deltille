@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add `center` method for `Tile` to return the world-space centre of a tile at a given scale
 - Add DocC documentation for the public API
   - Add `Documentation.docc` catalog with articles for the coordinate system, scale hierarchy, rotation and footprints
   - Add doc comments with usage examples, input parameters and return types to all public types and members

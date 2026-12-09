@@ -223,6 +223,96 @@ struct HexagonTests {
                              scale) == vertex)
     }
     
+    // MARK: Center
+    
+    @Test
+    func tileCenter() {
+        
+        let hexagon = Hexagon(3, -2, -1)
+        
+        let center = hexagon.center(.tile)
+        
+        #expect(center.x.isEqual(to: 4.5,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.y.isEqual(to: 0.0,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.z.isEqual(to: -0.8660254,
+                                 withPrecision: 0.0001))
+    }
+    
+    @Test
+    func chunkCenter() {
+        
+        let chunk = Hexagon(3, -2, -1)
+        
+        let center = chunk.center(.chunk)
+        
+        // the centre is relative to the centre of the parent region
+        #expect(center.x.isEqual(to: 4.5,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.y.isEqual(to: 0.0,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.z.isEqual(to: -6.0621778,
+                                 withPrecision: 0.0001))
+    }
+    
+    @Test
+    func regionCenter() {
+        
+        let region = Hexagon(1, 0, -1)
+        
+        let center = region.center(.region)
+        
+        #expect(center.x.isEqual(to: 13.5,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.y.isEqual(to: 0.0,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.z.isEqual(to: 14.7224319,
+                                 withPrecision: 0.0001))
+    }
+    
+    @Test
+    func chunkCenterIsRelative() {
+        
+        let chunk = Hexagon(3, -2, -1)
+        let region = chunk.transpose(.chunk,
+                                     .region)
+        
+        let center = chunk.center(.chunk) + region.center(.region)
+        let absolute = chunk.transpose(.chunk,
+                                       .tile).vertex.vector()
+        
+        #expect(center.x.isEqual(to: absolute.x,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.z.isEqual(to: absolute.z,
+                                 withPrecision: 0.0001))
+    }
+    
+    @Test
+    func centerScalesWithLattice() {
+        
+        let chunk = Hexagon(3, -2, -1)
+        
+        let center = chunk.center(.chunk, 2.0)
+        let expected = chunk.center(.chunk) * 2.0
+        
+        #expect(center.x.isEqual(to: expected.x,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.y.isEqual(to: expected.y,
+                                 withPrecision: 0.0001))
+        
+        #expect(center.z.isEqual(to: expected.z,
+                                 withPrecision: 0.0001))
+    }
+    
     // MARK: Neighbours
     
     @Test
