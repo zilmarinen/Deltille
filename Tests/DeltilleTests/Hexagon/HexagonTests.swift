@@ -13,12 +13,10 @@ struct HexagonTests {
     
     typealias Vertex = Hexagon.Vertex
     
-    private let precision = 0.9999
-    
     // MARK: Edges
     
     @Test
-    func testEdges() {
+    func edgesShareVerticesWithNeighbours() {
         
         let hexagon = Hexagon.zero
         
@@ -35,10 +33,72 @@ struct HexagonTests {
         }
     }
     
+    // MARK: Corners / Edges
+    
+    @Test
+    func cornerIDs() {
+        
+        #expect(Hexagon.Corner.c0.id == "0")
+        #expect(Hexagon.Corner.c3.id == "3")
+        #expect(Hexagon.Corner.c5.id == "5")
+    }
+    
+    @Test
+    func cornerCorners() {
+        
+        #expect(Hexagon.Corner.c0.corners == [.c1, .c5])
+        #expect(Hexagon.Corner.c1.corners == [.c2, .c0])
+        #expect(Hexagon.Corner.c2.corners == [.c3, .c1])
+        #expect(Hexagon.Corner.c3.corners == [.c4, .c2])
+        #expect(Hexagon.Corner.c4.corners == [.c5, .c3])
+        #expect(Hexagon.Corner.c5.corners == [.c0, .c4])
+    }
+    
+    @Test
+    func cornerEdges() {
+        
+        #expect(Hexagon.Corner.c0.edges == [.e0, .e5])
+        #expect(Hexagon.Corner.c1.edges == [.e1, .e0])
+        #expect(Hexagon.Corner.c2.edges == [.e2, .e1])
+        #expect(Hexagon.Corner.c3.edges == [.e3, .e2])
+        #expect(Hexagon.Corner.c4.edges == [.e4, .e3])
+        #expect(Hexagon.Corner.c5.edges == [.e5, .e4])
+    }
+    
+    @Test
+    func edgeIDs() {
+        
+        #expect(Hexagon.Edge.e0.id == "0")
+        #expect(Hexagon.Edge.e3.id == "3")
+        #expect(Hexagon.Edge.e5.id == "5")
+    }
+    
+    @Test
+    func edgeCorners() {
+        
+        #expect(Hexagon.Edge.e0.corners == [.c1, .c0])
+        #expect(Hexagon.Edge.e1.corners == [.c2, .c1])
+        #expect(Hexagon.Edge.e2.corners == [.c3, .c2])
+        #expect(Hexagon.Edge.e3.corners == [.c4, .c3])
+        #expect(Hexagon.Edge.e4.corners == [.c5, .c4])
+        #expect(Hexagon.Edge.e5.corners == [.c0, .c5])
+    }
+    
+    @Test
+    func edgeEdges() {
+        
+        #expect(Hexagon.Edge.e0.edges == [.e1, .e5])
+        #expect(Hexagon.Edge.e1.edges == [.e2, .e0])
+        #expect(Hexagon.Edge.e2.edges == [.e3, .e1])
+        #expect(Hexagon.Edge.e3.edges == [.e4, .e2])
+        #expect(Hexagon.Edge.e4.edges == [.e5, .e3])
+        #expect(Hexagon.Edge.e5.edges == [.e0, .e4])
+    }
+    
     // MARK: Distance
     
     @Test
-    func testDistance() {
+    func distance() {
         
         let lhs = Hexagon(2, -2, 0)
         let rhs = Hexagon(-1, 2, -1)
@@ -48,7 +108,7 @@ struct HexagonTests {
     }
     
     @Test
-    func testDisc() {
+    func disc() {
         
         let hexagon = Hexagon.zero
         
@@ -149,28 +209,22 @@ struct HexagonTests {
     }
     
     @Test
-    func vertexConversion() {
+    func vectorRoundTrip() {
         
-        let lhs = Hexagon(3, -2, -1)
-        let rhs = Hexagon(-5, 2, 3)
+        // A world-space vector just inside a corner converts back to the same tile.
+        let t = 0.9999
         
-        let corner0 = lhs.vertex(.c2)
-        let center0 = lhs.vertex.vector()
-        let target0 = corner0.vector()
-        let vector0 = center0.lerp(target0,
-                                   precision)
-        let result0 = Hexagon(vector0)
+        let hexagon0 = Hexagon(3, -2, -1)
+        let vector0 = hexagon0.vertex.vector().lerp(hexagon0.vertex(.c2).vector(),
+                                                    t)
         
-        let corner1 = rhs.vertex(.c1)
-        let center1 = rhs.vertex.vector()
-        let target1 = corner1.vector()
-        let vector1 = center1.lerp(target1,
-                                   precision)
-        let result1 = Hexagon(vector1)
+        let hexagon1 = Hexagon(-5, 2, 3)
+        let vector1 = hexagon1.vertex.vector().lerp(hexagon1.vertex(.c1).vector(),
+                                                    t)
         
-        #expect(lhs.vertex.vector() == result0.vertex.vector())
+        #expect(Hexagon(vector0) == hexagon0)
         
-        #expect(rhs.vertex.vector() == result1.vertex.vector())
+        #expect(Hexagon(vector1) == hexagon1)
     }
     
     @Test
@@ -316,7 +370,7 @@ struct HexagonTests {
     // MARK: Neighbours
     
     @Test
-    func testNeighbours() {
+    func neighbours() {
         
         let hexagon = Hexagon(2, -1, -1)
         
@@ -410,7 +464,6 @@ struct HexagonTests {
     @Test
     func transposeRegionToTile() {
         
-        // Regions at the corner of a region
         let regions: Set<Hexagon> = [.init(1, 0, -1),
                                      .init(1, -1, 0),
                                      .init(2, -1, -1)]
@@ -418,7 +471,7 @@ struct HexagonTests {
         let transposed = regions.transpose(.region,
                                            .tile)
         
-        // Tiles in the center of a region
+        // The centre tile of each region
         let tiles: Set<Hexagon> = [.init(9, 4, -13),
                                    .init(13, -9, -4),
                                    .init(22, -5, -17)]
@@ -429,7 +482,6 @@ struct HexagonTests {
     @Test
     func transposeRegionToChunk() {
         
-        // Regions at the corner of a region
         let regions: Set<Hexagon> = [.init(1, 0, -1),
                                      .init(1, -1, 0),
                                      .init(2, -1, -1)]
@@ -437,7 +489,7 @@ struct HexagonTests {
         let transposed = regions.transpose(.region,
                                            .chunk)
         
-        // Chunks in the center of a region
+        // The centre chunk of each region
         let chunks: Set<Hexagon> = [.init(3, -1, -2),
                                     .init(2, -3, 1),
                                     .init(5, -4, -1)]
@@ -448,7 +500,6 @@ struct HexagonTests {
     @Test
     func transposeChunkToRegion() {
         
-        // Chunks at the corner of a region
         let chunks: Set<Hexagon> = [.init(3, -2, -1),
                                     .init(3, -3, 0),
                                     .init(4, -3, -1)]
@@ -456,7 +507,7 @@ struct HexagonTests {
         let transposed = chunks.transpose(.chunk,
                                           .region)
         
-        // Regions at the corner of a region
+        // The parent region of each chunk
         let regions: Set<Hexagon> = [.init(1, 0, -1),
                                      .init(1, -1, 0),
                                      .init(2, -1, -1)]
@@ -467,7 +518,6 @@ struct HexagonTests {
     @Test
     func transposeChunkToTile() {
         
-        // Chunks at the corner of a region
         let chunks: Set<Hexagon> = [.init(3, -2, -1),
                                     .init(3, -3, 0),
                                     .init(4, -3, -1)]
@@ -475,7 +525,7 @@ struct HexagonTests {
         let transposed = chunks.transpose(.chunk,
                                           .tile)
         
-        // Tiles in the center of a chunk
+        // The centre tile of each chunk
         let tiles: Set<Hexagon> = [.init(12, -1, -11),
                                    .init(15, -6, -9),
                                    .init(17, -3, -14)]
@@ -486,7 +536,6 @@ struct HexagonTests {
     @Test
     func transposeTileToChunk() {
         
-        // Tiles at the corner of a chunk
         let tiles: Set<Hexagon> = [.init(14, -3, -11),
                                    .init(15, -4, -11),
                                    .init(15, -3, -12)]
@@ -494,7 +543,7 @@ struct HexagonTests {
         let transposed = tiles.transpose(.tile,
                                          .chunk)
         
-        // Chunks at the corner of a region
+        // The parent chunk of each tile
         let chunks: Set<Hexagon> = [.init(3, -2, -1),
                                     .init(3, -3, 0),
                                     .init(4, -3, -1)]
@@ -505,7 +554,6 @@ struct HexagonTests {
     @Test
     func transposeTileToRegion() {
         
-        // Tiles at the corner of a chunk
         let tiles: Set<Hexagon> = [.init(14, -3, -11),
                                    .init(15, -4, -11),
                                    .init(15, -3, -12)]
@@ -513,7 +561,7 @@ struct HexagonTests {
         let transposed = tiles.transpose(.tile,
                                          .region)
         
-        // Regions at the corner of a region
+        // The parent region of each tile
         let regions: Set<Hexagon> = [.init(1, 0, -1),
                                      .init(1, -1, 0),
                                      .init(2, -1, -1)]
