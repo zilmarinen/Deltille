@@ -12,6 +12,7 @@ import Testing
 struct HexagonFootprintTests {
     
     typealias Footprint = Hexagon.Footprint
+    typealias Vertex = Hexagon.Vertex
     
     private let hexagon = Hexagon(1, -2, 1)
     
@@ -47,9 +48,6 @@ struct HexagonFootprintTests {
         let clockwiseRotation = footprint.rotate(.clockwise)
         let counterClockwiseRotation = footprint.rotate(.counterClockwise)
         
-        let singleTurnClockwise = footprint.rotate(.clockwise)
-        let singleTurnCounterClockwise = footprint.rotate(.counterClockwise)
-        
         let clockwiseTiles: [Hexagon] = [.init(1, -2, 1),
                                          .init(2, -3, 1),
                                          .init(3, -4, 1),
@@ -62,8 +60,86 @@ struct HexagonFootprintTests {
         
         #expect(clockwiseRotation.tiles == clockwiseTiles)
         #expect(counterClockwiseRotation.tiles == counterClockwiseTiles)
+    }
+    
+    // MARK: Footprint
+    
+    @Test
+    func footprintIncludesOrigin() {
         
-        #expect(singleTurnClockwise.tiles == clockwiseTiles)
-        #expect(singleTurnCounterClockwise.tiles == counterClockwiseTiles)
+        let footprint = Footprint(hexagon,
+                                  offsets)
+        
+        #expect(footprint.footprint == [hexagon] + footprint.tiles)
+    }
+    
+    // MARK: Perimeter
+    
+    @Test
+    func footprintPerimeter() {
+        
+        let footprint = Footprint(.zero,
+                                  [.init(1, 0, -1)])
+        
+        let perimeter: Set<Hexagon> = [.init(0, 1, -1),
+                                       .init(-1, 1, 0),
+                                       .init(-1, 0, 1),
+                                       .init(0, -1, 1),
+                                       .init(1, -1, 0),
+                                       .init(2, 0, -2),
+                                       .init(1, 1, -2),
+                                       .init(2, -1, -1)]
+        
+        #expect(Set(footprint.perimeter(1)) == perimeter)
+        
+        #expect(footprint.perimeter(1).allSatisfy {
+            
+            !footprint.intersects($0)
+        })
+    }
+    
+    // MARK: Unique
+    
+    @Test
+    func footprintUnique() {
+        
+        let origin = Hexagon(12, -1, -11)
+        let chunk = origin.transpose(.tile,
+                                     .chunk)
+        
+        let offsets = chunk.sieve(.chunk).tiles.map {
+            
+            $0 - origin
+        }
+        
+        let footprint = Footprint(origin,
+                                  offsets)
+        
+        #expect(footprint.unique(.tile,
+                                 .chunk) == [origin,
+                                             chunk])
+    }
+    
+    // MARK: Vertices
+    
+    @Test
+    func footprintVertices() {
+        
+        let footprint = Footprint(.init(-3, 2, 1),
+                                  [.init(0, 0, 0),
+                                   .init(1, 0, -1)])
+        
+        let vertices: Set<Vertex> = [.init(-2, 2, 1),
+                                     .init(-3, 2, 0),
+                                     .init(-3, 3, 1),
+                                     .init(-4, 2, 1),
+                                     .init(-3, 2, 2),
+                                     .init(-3, 1, 1),
+                                     .init(-1, 2, 0),
+                                     .init(-2, 2, -1),
+                                     .init(-2, 3, 0),
+                                     .init(-2, 1, 0)]
+        
+        #expect(Set(footprint.vertices(.tile)) == vertices)
     }
 }
