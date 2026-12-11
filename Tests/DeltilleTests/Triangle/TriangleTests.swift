@@ -13,12 +13,10 @@ struct TriangleTests {
     
     typealias Vertex = Triangle.Vertex
     
-    private let precision = 0.9999
-    
     // MARK: Edges
     
     @Test
-    func testEdges() {
+    func edgesShareVerticesWithNeighbours() {
         
         let triangle = Triangle.zero
         
@@ -35,10 +33,60 @@ struct TriangleTests {
         }
     }
     
+    // MARK: Corners / Edges
+    
+    @Test
+    func cornerIDs() {
+        
+        #expect(Triangle.Corner.c0.id == "0")
+        #expect(Triangle.Corner.c1.id == "1")
+        #expect(Triangle.Corner.c2.id == "2")
+    }
+    
+    @Test
+    func cornerCorners() {
+        
+        #expect(Triangle.Corner.c0.corners == [.c1, .c2])
+        #expect(Triangle.Corner.c1.corners == [.c2, .c0])
+        #expect(Triangle.Corner.c2.corners == [.c0, .c1])
+    }
+    
+    @Test
+    func cornerEdges() {
+        
+        #expect(Triangle.Corner.c0.edges == [.e0, .e2])
+        #expect(Triangle.Corner.c1.edges == [.e1, .e0])
+        #expect(Triangle.Corner.c2.edges == [.e2, .e1])
+    }
+    
+    @Test
+    func edgeIDs() {
+        
+        #expect(Triangle.Edge.e0.id == "0")
+        #expect(Triangle.Edge.e1.id == "1")
+        #expect(Triangle.Edge.e2.id == "2")
+    }
+    
+    @Test
+    func edgeCorners() {
+        
+        #expect(Triangle.Edge.e0.corners == [.c2, .c1])
+        #expect(Triangle.Edge.e1.corners == [.c0, .c2])
+        #expect(Triangle.Edge.e2.corners == [.c1, .c0])
+    }
+    
+    @Test
+    func edgeEdges() {
+        
+        #expect(Triangle.Edge.e0.edges == [.e1, .e2])
+        #expect(Triangle.Edge.e1.edges == [.e2, .e0])
+        #expect(Triangle.Edge.e2.edges == [.e0, .e1])
+    }
+    
     // MARK: Distance
     
     @Test
-    func testDistance() {
+    func distance() {
         
         let lhs = Triangle(-3, 2, 0)
         let rhs = Triangle(2, -1, 2)
@@ -50,7 +98,7 @@ struct TriangleTests {
     }
     
     @Test
-    func testDisc() {
+    func disc() {
         
         let triangle = Triangle.zero
         
@@ -151,28 +199,22 @@ struct TriangleTests {
     }
     
     @Test
-    func vertexConversion() {
+    func vectorRoundTrip() {
         
-        let lhs = Triangle.zero
-        let rhs = Triangle.zero
+        // A world-space vector just inside a corner converts back to the same tile.
+        let t = 0.9999
         
-        let corner0 = lhs.vertex(.c2)
-        let center0 = lhs.vertex.vector()
-        let target0 = Vector(corner0)
-        let vector0 = center0.lerp(target0,
-                                   precision)
-        let result0 = Triangle(vector0)
+        let triangle0 = Triangle(0, 1, -1)
+        let vector0 = triangle0.vertex.vector().lerp(triangle0.vertex(.c2).vector(),
+                                                     t)
         
-        let corner1 = rhs.vertex(.c1)
-        let center1 = rhs.vertex.vector()
-        let target1 = Vector(corner1)
-        let vector1 = center1.lerp(target1,
-                                   precision)
-        let result1 = Triangle(vector1)
+        let triangle1 = Triangle(-1, 0, 0)
+        let vector1 = triangle1.vertex.vector().lerp(triangle1.vertex(.c1).vector(),
+                                                     t)
         
-        #expect(lhs.vertex.vector() == result0.vertex.vector())
+        #expect(Triangle(vector0) == triangle0)
         
-        #expect(rhs.vertex.vector() == result1.vertex.vector())
+        #expect(Triangle(vector1) == triangle1)
     }
     
     @Test
@@ -325,6 +367,19 @@ struct TriangleTests {
         
         #expect(lhs.isPointy)
         #expect(!rhs.isPointy)
+    }
+    
+    @Test
+    func orientation() {
+        
+        let pointy = Triangle(0, 1, -1)
+        let flat = Triangle(0, 0, -1)
+        
+        #expect(pointy.orientation.isEqual(to: 0.0,
+                                           withPrecision: 0.0001))
+        
+        #expect(flat.orientation.isEqual(to: .pi,
+                                         withPrecision: 0.0001))
     }
     
     // MARK: Neighbours
@@ -482,7 +537,6 @@ struct TriangleTests {
     @Test
     func transposeRegionToTile() {
         
-        // Regions at the corner of a region
         let regions: Set<Triangle> = [.init(-1, 0, 0),
                                       .init(-1, 1, 0),
                                       .init(-1, 1, -1),
@@ -493,7 +547,7 @@ struct TriangleTests {
         let transposed = regions.transpose(.region,
                                            .tile)
         
-        // Tiles in the center of a region
+        // The centre tile of each region
         let tiles: Set<Triangle> = [.init(-11, 5, 5),
                                     .init(-16, 16, 0),
                                     .init(-11, 21, -11),
@@ -507,7 +561,6 @@ struct TriangleTests {
     @Test
     func transposeRegionToChunk() {
         
-        // Regions at the corner of a region
         let regions: Set<Triangle> = [.init(-1, 0, 0),
                                       .init(-1, 1, 0),
                                       .init(-1, 1, -1),
@@ -518,7 +571,7 @@ struct TriangleTests {
         let transposed = regions.transpose(.region,
                                            .chunk)
         
-        // Chunks in the center of a region
+        // The centre chunk of each region
         let chunks: Set<Triangle> = [.init(-3, 1, 1),
                                      .init(-4, 4, 0),
                                      .init(-3, 5, -3),
@@ -532,7 +585,6 @@ struct TriangleTests {
     @Test
     func transposeChunkToRegion() {
         
-        // Chunks at the corner of a region
         let chunks: Set<Triangle> = [.init(-2, 2, -1),
                                      .init(-2, 3, -1),
                                      .init(-2, 3, -2),
@@ -543,7 +595,7 @@ struct TriangleTests {
         let transposed = chunks.transpose(.chunk,
                                           .region)
         
-        // Regions at the corner of a region
+        // The parent region of each chunk
         let regions: Set<Triangle> = [.init(-1, 0, 0),
                                       .init(-1, 1, 0),
                                       .init(-1, 1, -1),
@@ -557,7 +609,6 @@ struct TriangleTests {
     @Test
     func transposeChunkToTile() {
         
-        // Chunks at the corner of a region
         let chunks: Set<Triangle> = [.init(-2, 2, -1),
                                      .init(-2, 3, -1),
                                      .init(-2, 3, -2),
@@ -568,7 +619,7 @@ struct TriangleTests {
         let transposed = chunks.transpose(.chunk,
                                           .tile)
         
-        // Tiles in the center of a chunk
+        // The centre tile of each chunk
         let tiles: Set<Triangle> = [.init(-7, 9, -3),
                                     .init(-8, 12, -4),
                                     .init(-7, 13, -7),
@@ -582,7 +633,6 @@ struct TriangleTests {
     @Test
     func transposeTileToChunk() {
         
-        // Tiles at the corner of a region
         let tiles: Set<Triangle> = [.init(-6, 10, -5),
                                     .init(-6, 11, -5),
                                     .init(-6, 11, -6),
@@ -593,7 +643,7 @@ struct TriangleTests {
         let transposed = tiles.transpose(.tile,
                                          .chunk)
         
-        // Chunks at the corner of a region
+        // The parent chunk of each tile
         let chunks: Set<Triangle> = [.init(-2, 2, -1),
                                      .init(-2, 3, -1),
                                      .init(-2, 3, -2),
@@ -607,7 +657,6 @@ struct TriangleTests {
     @Test
     func transposeTileToRegion() {
         
-        // Tiles at the corner of a region
         let tiles: Set<Triangle> = [.init(-6, 10, -5),
                                     .init(-6, 11, -5),
                                     .init(-6, 11, -6),
@@ -618,7 +667,7 @@ struct TriangleTests {
         let transposed = tiles.transpose(.tile,
                                          .region)
         
-        // Regions at the corner of a region
+        // The parent region of each tile
         let regions: Set<Triangle> = [.init(-1, 0, 0),
                                       .init(-1, 1, 0),
                                       .init(-1, 1, -1),

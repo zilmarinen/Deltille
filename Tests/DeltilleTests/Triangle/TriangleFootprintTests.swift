@@ -12,6 +12,7 @@ import Testing
 struct TriangleFootprintTests {
     
     typealias Footprint = Triangle.Footprint
+    typealias Vertex = Triangle.Vertex
     
     private let pointyTriangle = Triangle(1, -2, 1)
     private let flatTriangle = Triangle(2, -1, -2)
@@ -100,9 +101,6 @@ struct TriangleFootprintTests {
         let clockwiseRotation = footprint.rotate(.clockwise)
         let counterClockwiseRotation = footprint.rotate(.counterClockwise)
         
-        let singleTurnClockwiseRotation = footprint.rotate(.clockwise)
-        let singleTurnCounterClockwiseRotation = footprint.rotate(.counterClockwise)
-        
         let clockwiseTiles: [Triangle] = [.init(2, -1, -2),
                                           .init(2, 0, -2),
                                           .init(2, 0, -3),
@@ -121,9 +119,6 @@ struct TriangleFootprintTests {
         
         #expect(clockwiseRotation.tiles == clockwiseTiles)
         #expect(counterClockwiseRotation.tiles == counterClockwiseTiles)
-        
-        #expect(singleTurnClockwiseRotation.tiles == clockwiseTiles)
-        #expect(singleTurnCounterClockwiseRotation.tiles == counterClockwiseTiles)
     }
     
     // MARK: Intersection
@@ -144,5 +139,78 @@ struct TriangleFootprintTests {
         #expect(!footprint.intersects(rhs))
         #expect(lhs.intersects(rhs))
         #expect(rhs.intersects(lhs))
+    }
+    
+    // MARK: Footprint
+    
+    @Test
+    func footprintIncludesOrigin() {
+        
+        let footprint = Footprint(pointyTriangle,
+                                  offsets)
+        
+        #expect(footprint.footprint == [pointyTriangle] + footprint.tiles)
+    }
+    
+    // MARK: Perimeter
+    
+    @Test
+    func footprintPerimeter() {
+        
+        let footprint = Footprint(.zero,
+                                  [.init(-1, 0, 0)])
+        
+        let perimeter: Set<Triangle> = [.init(0, -1, 0),
+                                        .init(0, 0, -1),
+                                        .init(-1, 1, 0),
+                                        .init(-1, 0, 1)]
+        
+        #expect(Set(footprint.perimeter(1)) == perimeter)
+        
+        #expect(footprint.perimeter(1).allSatisfy {
+            
+            !footprint.intersects($0)
+        })
+    }
+    
+    // MARK: Unique
+    
+    @Test
+    func footprintUnique() {
+        
+        // The centre tile of a pointy chunk, so every sieve tile maps back to the same chunk
+        let origin = Triangle(4, 0, -4)
+        let chunk = origin.transpose(.tile,
+                                     .chunk)
+        
+        let offsets = chunk.sieve(.chunk).tiles.map {
+            
+            $0 - origin
+        }
+        
+        let footprint = Footprint(origin,
+                                  offsets)
+        
+        #expect(footprint.unique(.tile,
+                                 .chunk) == [origin,
+                                             chunk])
+    }
+    
+    // MARK: Vertices
+    
+    @Test
+    func footprintVertices() {
+        
+        let footprint = Footprint(.zero,
+                                  [.init(0, 0, 0),
+                                   .init(-1, 0, 0)])
+        
+        // The two tiles share an edge, so the union has four vertices
+        let vertices: Set<Vertex> = [.init(1, 0, 0),
+                                     .init(0, 1, 0),
+                                     .init(0, 0, 1),
+                                     .init(-1, 1, 1)]
+        
+        #expect(Set(footprint.vertices(.tile)) == vertices)
     }
 }
