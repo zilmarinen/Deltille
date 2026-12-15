@@ -12,7 +12,7 @@ import Euclid
 /// A subdivided geometric representation of a tile in world space.
 ///
 /// A stencil describes the vertices of a tile subdivided into smaller divisions, in world
-/// space. Use ``Tile/stencil(_:)`` to obtain the stencil of a tile.
+/// space. Use ``Tile/stencil(_:_:)`` to obtain the stencil of a tile.
 ///
 /// ```swift
 /// let stencil = triangle.stencil(.tile)

@@ -42,3 +42,23 @@ public protocol Vertex: Coordinate {
     /// ```
     func vector(_ lattice: Double) -> Vector
 }
+
+public extension Collection where Element: Vertex, Element.T: Tile {
+    
+    /// The unique tiles adjacent to every vertex in the collection.
+    ///
+    /// - Returns: The set of unique tiles adjacent to each vertex in the collection.
+    ///
+    /// ```swift
+    /// let vertices: [Hexagon.Vertex] = [Hexagon.Vertex(1, 0, -1),
+    ///                                   Hexagon.Vertex(0, 1, -1)]
+    /// let tiles = vertices.tiles
+    /// ```
+    var tiles: Set<Element.T> {
+        
+        Set(flatMap {
+            
+            $0.tiles
+        })
+    }
+}

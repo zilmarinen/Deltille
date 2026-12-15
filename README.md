@@ -100,6 +100,14 @@ let vertex = triangle.vertex(.c0)
 let vertices = vertex.vertices
 ```
 
+A collection of vertices can be flattened into the unique tiles adjacent to every vertex:
+
+```swift
+let vertices = triangle.vertices(.tile)
+
+let tiles = vertices.tiles
+```
+
 ### Scales
 
 Vertices can be translated to and from constrained grid sizes using the `Scale` types:

@@ -46,4 +46,51 @@ struct TriangleVertexTests {
         
         #expect(vertex.vertices == vertices)
     }
+    
+    // MARK: Collection
+    
+    @Test
+    func vertexCollectionEmptyTiles() {
+        
+        let vertices: [Vertex] = []
+        
+        let tiles: Set<Triangle> = []
+        
+        #expect(vertices.tiles == tiles)
+    }
+    
+    @Test
+    func vertexCollectionSingleTiles() {
+        
+        let vertices: [Vertex] = [Vertex(-7, -8, 16)]
+        
+        let tiles: Set<Triangle> = [.init(-8, -8, 15),
+                                    .init(-8, -8, 16),
+                                    .init(-8, -9, 16),
+                                    .init(-7, -9, 16),
+                                    .init(-7, -9, 15),
+                                    .init(-7, -8, 15)]
+        
+        #expect(vertices.tiles == tiles)
+    }
+    
+    @Test
+    func vertexCollectionMultipleTiles() {
+        
+        let vertices: [Vertex] = [Vertex(-7, -8, 16),
+                                  Vertex(-6, -9, 16)]
+        
+        let tiles: Set<Triangle> = [.init(-8, -8, 15),
+                                    .init(-8, -8, 16),
+                                    .init(-8, -9, 16),
+                                    .init(-7, -9, 16),
+                                    .init(-7, -9, 15),
+                                    .init(-7, -8, 15),
+                                    .init(-7, -10, 16),
+                                    .init(-6, -10, 16),
+                                    .init(-6, -10, 15),
+                                    .init(-6, -9, 15)]
+        
+        #expect(vertices.tiles == tiles)
+    }
 }

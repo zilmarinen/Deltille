@@ -64,4 +64,42 @@ struct HexagonVertexTests {
         
         #expect(vertex.vertices == vertices)
     }
+    
+    // MARK: Collection
+    
+    @Test
+    func vertexCollectionEmptyTiles() {
+        
+        let vertices: [Vertex] = []
+        
+        let tiles: Set<Hexagon> = []
+        
+        #expect(vertices.tiles == tiles)
+    }
+    
+    @Test
+    func vertexCollectionSingleTiles() {
+        
+        let vertices: [Vertex] = [Vertex(-12, 7, 6)]
+        
+        let tiles: Set<Hexagon> = [.init(-13, 7, 6),
+                                   .init(-12, 6, 6),
+                                   .init(-12, 7, 5)]
+        
+        #expect(vertices.tiles == tiles)
+    }
+    
+    @Test
+    func vertexCollectionMultipleTiles() {
+        
+        let vertices: [Vertex] = [Vertex(-12, 7, 6),
+                                  Vertex(-12, 6, 5)]
+        
+        let tiles: Set<Hexagon> = [.init(-13, 7, 6),
+                                   .init(-12, 6, 6),
+                                   .init(-12, 7, 5),
+                                   .init(-11, 6, 5)]
+        
+        #expect(vertices.tiles == tiles)
+    }
 }

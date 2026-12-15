@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add `tiles` property for collections of `Vertex` to return the unique tiles adjacent to every vertex
 - Add `center` method for `Tile` to return the world-space centre of a tile at a given scale
 - Add DocC documentation for the public API
   - Add `Documentation.docc` catalog with articles for the coordinate system, scale hierarchy, rotation and footprints
