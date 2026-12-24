@@ -59,6 +59,26 @@ struct HexagonFootprintTests {
         #expect(counterClockwiseRotation.tiles == counterClockwiseTiles)
     }
     
+    // MARK: Intersection
+    
+    @Test
+    func footprintIntersection() {
+        
+        let footprint = Footprint(.zero,
+                                  [.zero])
+        
+        let lhs = Footprint(hexagon,
+                            offsets)
+        
+        let rhs = Footprint(.init(2, -2, 0),
+                            offsets)
+        
+        #expect(!footprint.intersects(lhs))
+        #expect(!footprint.intersects(rhs))
+        #expect(lhs.intersects(rhs))
+        #expect(rhs.intersects(lhs))
+    }
+    
     // MARK: Footprint
     
     @Test

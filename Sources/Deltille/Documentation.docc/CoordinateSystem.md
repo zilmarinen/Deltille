@@ -48,6 +48,6 @@ x_world = (sqrt(3) / 2 * y - sqrt(3) / 2 * z) * lattice
 z_world = (x - 0.5 * y - 0.5 * z) * lattice
 ```
 
-Hexagons and triangles swap the `x` and `z` axes to align with their respective orientations. Use `Vector.init(_:Hexagon.Vertex,_)` and `Vector.init(_:Triangle.Vertex,_)` to perform the conversion, or the convenience methods ``Hexagon/Vertex/vector(_:)`` and ``Triangle/Vertex/vector(_:)``.
+Hexagons and triangles swap the `x` and `z` axes to align with their respective orientations. Use ``Vector.init(_:Hexagon.Vertex,_)`` and ``Vector.init(_:Triangle.Vertex,_)`` to perform the conversion, or the convenience methods ``Hexagon/Vertex/vector(_:)`` and ``Triangle/Vertex/vector(_:)``.
 
 To convert a world-space vector back to grid space, use the initializers ``Hexagon/init(_:_:)`` and ``Triangle/init(_:_:)``.

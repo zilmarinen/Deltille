@@ -16,7 +16,7 @@ The tiles passed to the initializer are interpreted as offsets from the origin a
 
 - ``Footprint/footprint`` — every tile of the footprint, including the origin
 - ``Footprint/perimeter(_:)`` — the tiles surrounding the footprint at a given size
-- `Footprint.intersects(_ footprint: Self)` — whether the footprint intersects another footprint
-- `Footprint.intersects(_ tile: T)` — whether the footprint contains a tile
+- ``Footprint.intersects(_ footprint: Self)`` — whether the footprint intersects another footprint
+- ``Footprint.intersects(_ tile: T)`` — whether the footprint contains a tile
 - ``Footprint/vertices(_:)`` — the unique lattice vertices of the footprint
 - ``Footprint/unique(_:_:)`` — the unique tiles of the footprint, origin included, transposed between scales

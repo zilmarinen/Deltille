@@ -532,6 +532,37 @@ struct TriangleTests {
         #expect(triangleVertices == triangle.vertices(.region))
     }
     
+    // MARK: Size
+    
+    @Test
+    func sizeForScale() {
+        
+        #expect(Triangle.size(for: .tile) == 1)
+        
+        #expect(Triangle.size(for: .chunk) == 7)
+        
+        #expect(Triangle.size(for: .region) == 31)
+    }
+    
+    // MARK: Child / Parent
+    
+    @Test
+    func childParentRoundTrip() {
+        
+        // The parent of the centre tile of each chunk is the chunk itself
+        let chunks: Set<Triangle> = [.init(-2, 2, -1),
+                                     .init(-2, 3, -1),
+                                     .init(-2, 3, -2),
+                                     .init(-1, 3, -2),
+                                     .init(-1, 2, -2),
+                                     .init(-1, 2, -1)]
+        
+        for chunk in chunks {
+            
+            #expect(chunk.child(4).parent(4) == chunk)
+        }
+    }
+    
     // MARK: Transposing
     
     @Test

@@ -19,4 +19,14 @@ struct VectorTests {
         
         #expect(Vector.zero.id == "[0.0, 0.0, 0.0]")
     }
+    
+    // MARK: Mid
+    
+    @Test
+    func vectorMid() {
+        
+        #expect(Vector(0, 0, 0).mid(Vector(2, 0, 2)) == Vector(1, 0, 1))
+        
+        #expect(Vector(1, -1, 0).mid(Vector.zero) == Vector(0.5, -0.5, 0))
+    }
 }
