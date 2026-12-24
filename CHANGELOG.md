@@ -7,6 +7,7 @@
 - Change `Footprint.tiles` and `Footprint.footprint` from arrays to sets
 - Fix `Footprint.unique(_:_:)` to transpose the origin with the other tiles and return a set
 - Ignore footprint offsets that map to the origin so `Footprint.tiles` never contains the origin
+- Codified additional hexagonal stencil vertices and divisions
 - Add DocC documentation for the public API
   - Add `Documentation.docc` catalog with articles for the coordinate system, scale hierarchy, rotation and footprints
   - Add doc comments with usage examples, input parameters and return types to all public types and members
