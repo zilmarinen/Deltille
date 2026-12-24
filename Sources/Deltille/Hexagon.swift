@@ -408,7 +408,8 @@ public extension Hexagon {
     /// A collection of hexagons anchored at an origin.
     ///
     /// The hexagons passed to the initializer are interpreted as offsets from the origin and
-    /// stored as absolute positions.
+    /// stored as absolute positions. An offset of zero is ignored, so `tiles` never contains
+    /// the origin.
     ///
     /// ```swift
     /// let origin = Hexagon.zero
@@ -424,9 +425,11 @@ public extension Hexagon {
         public let origin: Hexagon
         
         /// The hexagons that make up the footprint, excluding the origin.
-        public let tiles: [Hexagon]
+        public let tiles: Set<Hexagon>
         
         /// Creates a footprint from an origin and a list of hexagon offsets.
+        ///
+        /// Offsets that map to the origin are ignored, so `tiles` never contains the origin.
         ///
         /// - Parameters:
         ///   - origin: The hexagon that anchors the footprint.
@@ -435,10 +438,12 @@ public extension Hexagon {
                     _ tiles: [Hexagon]) {
             
             self.origin = origin
-            self.tiles = tiles.map {
+            self.tiles = Set(tiles.compactMap {
                 
-                $0 + origin
-            }
+                let tile = $0 + origin
+                
+                return tile == origin ? nil : tile
+            })
         }
         
         /// Rotates the footprint around its origin.
@@ -775,8 +780,8 @@ public extension Hexagon {
     
     /// A subdivided geometric representation of a hexagon in world space.
     ///
-    /// A hexagon stencil subdivides the hexagon into six triangular divisions around a
-    /// centre vertex.
+    /// A hexagon stencil subdivides the hexagon into twelve triangular divisions around a
+    /// center vertex.
     ///
     /// ```swift
     /// let stencil = hexagon.stencil(.tile)

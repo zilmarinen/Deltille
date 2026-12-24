@@ -4,6 +4,9 @@
 
 - Add `tiles` property for collections of `Vertex` to return the unique tiles adjacent to every vertex
 - Add `center` method for `Tile` to return the world-space centre of a tile at a given scale
+- Change `Footprint.tiles` and `Footprint.footprint` from arrays to sets
+- Fix `Footprint.unique(_:_:)` to transpose the origin with the other tiles and return a set
+- Ignore footprint offsets that map to the origin so `Footprint.tiles` never contains the origin
 - Add DocC documentation for the public API
   - Add `Documentation.docc` catalog with articles for the coordinate system, scale hierarchy, rotation and footprints
   - Add doc comments with usage examples, input parameters and return types to all public types and members

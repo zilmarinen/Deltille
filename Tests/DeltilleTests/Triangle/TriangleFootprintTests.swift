@@ -33,13 +33,12 @@ struct TriangleFootprintTests {
         let footprint = Footprint(pointyTriangle,
                                   offsets)
         
-        let tiles: [Triangle] = [.init(1, -2, 1),
-                                 .init(1, -2, 0),
-                                 .init(2, -2, 0),
-                                 .init(2, -2, -1),
-                                 .init(2, -1, -1),
-                                 .init(2, -1, -2),
-                                 .init(3, -1, -2)]
+        let tiles: Set<Triangle> = [.init(1, -2, 0),
+                                    .init(2, -2, 0),
+                                    .init(2, -2, -1),
+                                    .init(2, -1, -1),
+                                    .init(2, -1, -2),
+                                    .init(3, -1, -2)]
         
         #expect(footprint.tiles == tiles)
     }
@@ -50,13 +49,12 @@ struct TriangleFootprintTests {
         let footprint = Footprint(flatTriangle,
                                   offsets)
         
-        let tiles: [Triangle] = [.init(2, -1, -2),
-                                 .init(2, -1, -1),
-                                 .init(1, -1, -1),
-                                 .init(1, -1, 0),
-                                 .init(1, -2, 0),
-                                 .init(1, -2, 1),
-                                 .init(0, -2, 1)]
+        let tiles: Set<Triangle> = [.init(2, -1, -1),
+                                    .init(1, -1, -1),
+                                    .init(1, -1, 0),
+                                    .init(1, -2, 0),
+                                    .init(1, -2, 1),
+                                    .init(0, -2, 1)]
         
         #expect(footprint.tiles == tiles)
     }
@@ -72,21 +70,19 @@ struct TriangleFootprintTests {
         let clockwiseRotation = footprint.rotate(.clockwise)
         let counterClockwiseRotation = footprint.rotate(.counterClockwise)
         
-        let clockwiseTiles: [Triangle] = [.init(1, -2, 1),
-                                          .init(1, -3, 1),
-                                          .init(1, -3, 2),
-                                          .init(1, -4, 2),
-                                          .init(2, -4, 2),
-                                          .init(2, -5, 2),
-                                          .init(2, -5, 3)]
+        let clockwiseTiles: Set<Triangle> = [.init(1, -3, 1),
+                                             .init(1, -3, 2),
+                                             .init(1, -4, 2),
+                                             .init(2, -4, 2),
+                                             .init(2, -5, 2),
+                                             .init(2, -5, 3)]
         
-        let counterClockwiseTiles: [Triangle] = [.init(1, -2, 1),
-                                                 .init(0, -2, 1),
-                                                 .init(0, -1, 1),
-                                                 .init(-1, -1, 1),
-                                                 .init(-1, -1, 2),
-                                                 .init(-2, -1, 2),
-                                                 .init(-2, 0, 2)]
+        let counterClockwiseTiles: Set<Triangle> = [.init(0, -2, 1),
+                                                    .init(0, -1, 1),
+                                                    .init(-1, -1, 1),
+                                                    .init(-1, -1, 2),
+                                                    .init(-2, -1, 2),
+                                                    .init(-2, 0, 2)]
         
         #expect(clockwiseRotation.tiles == clockwiseTiles)
         #expect(counterClockwiseRotation.tiles == counterClockwiseTiles)
@@ -101,21 +97,19 @@ struct TriangleFootprintTests {
         let clockwiseRotation = footprint.rotate(.clockwise)
         let counterClockwiseRotation = footprint.rotate(.counterClockwise)
         
-        let clockwiseTiles: [Triangle] = [.init(2, -1, -2),
-                                          .init(2, 0, -2),
-                                          .init(2, 0, -3),
-                                          .init(2, 1, -3),
-                                          .init(1, 1, -3),
-                                          .init(1, 2, -3),
-                                          .init(1, 2, -4)]
+        let clockwiseTiles: Set<Triangle> = [.init(2, 0, -2),
+                                             .init(2, 0, -3),
+                                             .init(2, 1, -3),
+                                             .init(1, 1, -3),
+                                             .init(1, 2, -3),
+                                             .init(1, 2, -4)]
         
-        let counterClockwiseTiles: [Triangle] = [.init(2, -1, -2),
-                                                 .init(3, -1, -2),
-                                                 .init(3, -2, -2),
-                                                 .init(4, -2, -2),
-                                                 .init(4, -2, -3),
-                                                 .init(5, -2, -3),
-                                                 .init(5, -3, -3)]
+        let counterClockwiseTiles: Set<Triangle> = [.init(3, -1, -2),
+                                                    .init(3, -2, -2),
+                                                    .init(4, -2, -2),
+                                                    .init(4, -2, -3),
+                                                    .init(5, -2, -3),
+                                                    .init(5, -3, -3)]
         
         #expect(clockwiseRotation.tiles == clockwiseTiles)
         #expect(counterClockwiseRotation.tiles == counterClockwiseTiles)
@@ -149,7 +143,15 @@ struct TriangleFootprintTests {
         let footprint = Footprint(pointyTriangle,
                                   offsets)
         
-        #expect(footprint.footprint == [pointyTriangle] + footprint.tiles)
+        let tiles: Set<Triangle> = [.init(1, -2, 1),
+                                    .init(1, -2, 0),
+                                    .init(2, -2, 0),
+                                    .init(2, -2, -1),
+                                    .init(2, -1, -1),
+                                    .init(2, -1, -2),
+                                    .init(3, -1, -2)]
+        
+        #expect(footprint.footprint == tiles)
     }
     
     // MARK: Perimeter
@@ -191,9 +193,11 @@ struct TriangleFootprintTests {
         let footprint = Footprint(origin,
                                   offsets)
         
+        // Every triangle of the chunk transposes back to the same chunk, origin included
+        let chunks: Set<Triangle> = [chunk]
+        
         #expect(footprint.unique(.tile,
-                                 .chunk) == [origin,
-                                             chunk])
+                                 .chunk) == chunks)
     }
     
     // MARK: Vertices

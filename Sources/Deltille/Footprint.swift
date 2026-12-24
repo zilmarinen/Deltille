@@ -19,8 +19,7 @@ import Euclid
 /// and expanded to a perimeter at a given size.
 ///
 /// ```swift
-/// let tiles: [Triangle] = [.zero,
-///                          -.unitX,
+/// let tiles: [Triangle] = [-.unitX,
 ///                          -.unitY,
 ///                          -.unitZ]
 ///
@@ -41,10 +40,10 @@ public protocol Footprint: Codable, Hashable, Rotatable, Sendable where T.V == V
     var origin: T { get }
     
     /// The tiles that make up the footprint, excluding the origin.
-    var tiles: [T] { get }
+    var tiles: Set<T> { get }
     
     /// Every tile of the footprint, including the origin.
-    var footprint: [T] { get }
+    var footprint: Set<T> { get }
     
     /// The tiles that form the perimeter of the footprint.
     ///
@@ -89,6 +88,8 @@ public protocol Footprint: Codable, Hashable, Rotatable, Sendable where T.V == V
     
     /// The unique tiles of the footprint transposed between two scales.
     ///
+    /// Every tile of the footprint, including the origin, is transposed to the target scale.
+    ///
     /// - Parameters:
     ///   - from: The scale of the tiles.
     ///   - to: The scale to transpose the tiles to.
@@ -98,7 +99,7 @@ public protocol Footprint: Codable, Hashable, Rotatable, Sendable where T.V == V
     /// let tiles = footprint.unique(.tile, .chunk)
     /// ```
     func unique(_ from: Scale,
-                _ to: Scale) -> [T]
+                _ to: Scale) -> Set<T>
 }
 
 public extension Footprint {
@@ -106,9 +107,9 @@ public extension Footprint {
     /// Every tile of the footprint, including the origin.
     ///
     /// This is the default implementation of ``footprint``.
-    var footprint: [T] {
+    var footprint: Set<T> {
         
-        [origin] + tiles
+        tiles.union([origin])
     }
 }
 
@@ -163,16 +164,17 @@ public extension Footprint {
     
     /// The unique tiles of the footprint transposed between two scales.
     ///
-    /// This is the default implementation of ``unique(_:_:)``.
+    /// This is the default implementation of ``unique(_:_:)``. Every tile of the footprint,
+    /// including the origin, is transposed to the target scale.
     ///
     /// - Parameters:
     ///   - from: The scale of the tiles.
     ///   - to: The scale to transpose the tiles to.
     /// - Returns: The unique tiles of the footprint at the target scale.
     func unique(_ from: Scale,
-                _ to: Scale) -> [T] {
+                _ to: Scale) -> Set<T> {
         
-        [origin] + tiles.unique(from,
+        return footprint.unique(from,
                                 to)
     }
     

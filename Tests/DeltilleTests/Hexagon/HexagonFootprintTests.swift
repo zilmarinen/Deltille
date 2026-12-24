@@ -29,10 +29,9 @@ struct HexagonFootprintTests {
         let footprint = Footprint(hexagon,
                                   offsets)
         
-        let tiles: [Hexagon] = [.init(1, -2, 1),
-                                .init(2, -2, 0),
-                                .init(3, -2, -1),
-                                .init(2, -1, -1)]
+        let tiles: Set<Hexagon> = [.init(2, -2, 0),
+                                   .init(3, -2, -1),
+                                   .init(2, -1, -1)]
         
         #expect(footprint.tiles == tiles)
     }
@@ -48,15 +47,13 @@ struct HexagonFootprintTests {
         let clockwiseRotation = footprint.rotate(.clockwise)
         let counterClockwiseRotation = footprint.rotate(.counterClockwise)
         
-        let clockwiseTiles: [Hexagon] = [.init(1, -2, 1),
-                                         .init(2, -3, 1),
-                                         .init(3, -4, 1),
-                                         .init(3, -3, 0)]
+        let clockwiseTiles: Set<Hexagon> = [.init(2, -3, 1),
+                                            .init(3, -4, 1),
+                                            .init(3, -3, 0)]
         
-        let counterClockwiseTiles: [Hexagon] = [.init(1, -2, 1),
-                                                .init(1, -1, 0),
-                                                .init(1, 0, -1),
-                                                .init(0, 0, 0)]
+        let counterClockwiseTiles: Set<Hexagon> = [.init(1, -1, 0),
+                                                   .init(1, 0, -1),
+                                                   .init(0, 0, 0)]
         
         #expect(clockwiseRotation.tiles == clockwiseTiles)
         #expect(counterClockwiseRotation.tiles == counterClockwiseTiles)
@@ -70,7 +67,12 @@ struct HexagonFootprintTests {
         let footprint = Footprint(hexagon,
                                   offsets)
         
-        #expect(footprint.footprint == [hexagon] + footprint.tiles)
+        let tiles: Set<Hexagon> = [.init(1, -2, 1),
+                                   .init(2, -2, 0),
+                                   .init(3, -2, -1),
+                                   .init(2, -1, -1)]
+        
+        #expect(footprint.footprint == tiles)
     }
     
     // MARK: Perimeter
@@ -115,9 +117,11 @@ struct HexagonFootprintTests {
         let footprint = Footprint(origin,
                                   offsets)
         
+        // Every hexagon of the chunk transposes back to the same chunk, origin included
+        let chunks: Set<Hexagon> = [chunk]
+        
         #expect(footprint.unique(.tile,
-                                 .chunk) == [origin,
-                                             chunk])
+                                 .chunk) == chunks)
     }
     
     // MARK: Vertices
