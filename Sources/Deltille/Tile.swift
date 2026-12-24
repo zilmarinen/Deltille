@@ -472,22 +472,4 @@ public extension Collection where Element: Tile, Element.V: Vertex {
                          to)
         })
     }
-    
-    /// The unique tiles of the collection transposed between two scales.
-    ///
-    /// - Parameters:
-    ///   - from: The scale of the tiles.
-    ///   - to: The scale to transpose the tiles to.
-    /// - Returns: The set of unique tiles at the target scale.
-    ///
-    /// ```swift
-    /// let tiles: [Hexagon] = [.zero, .unitX]
-    /// let chunks = tiles.unique(.tile, .chunk)
-    /// ```
-    func unique(_ from: Scale,
-                _ to: Scale) -> Set<Element> {
-        
-        Set(transpose(from,
-                      to))
-    }
 }

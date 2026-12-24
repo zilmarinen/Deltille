@@ -174,8 +174,8 @@ public extension Footprint {
     func unique(_ from: Scale,
                 _ to: Scale) -> Set<T> {
         
-        return footprint.unique(from,
-                                to)
+        return footprint.transpose(from,
+                                   to)
     }
     
     /// The unique lattice vertices of the footprint.
