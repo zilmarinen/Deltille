@@ -788,23 +788,28 @@ public extension Hexagon {
     struct Stencil: Deltille.Stencil {
         
         //
-        //     0---------1
-        //    /   \   /   \
-        //   5------c------2
-        //    \   /   \   /
-        //     4---------3
+        //      0----6----1
+        //     /  \  |  /  \
+        //    11 ~ \ | /  ~ 7
+        //   /   ~  \|/  ~   \
+        //   5-------c-------2
+        //   \   ~  /|\  ~   /
+        //    10 ~ / | \  ~ 8
+        //     \  /  |  \  /
+        //      4----9----3
         //
         
         /// A triangular division of the hexagon.
         public enum Division: CaseIterable, Sendable {
             
-            case d0, d1, d2, d3, d4, d5
+            case d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11
         }
         
         /// A vertex of the hexagon stencil.
         public enum Vertex: CaseIterable, Sendable {
             
             case v0, v1, v2, v3, v4, v5
+            case v6, v7, v8, v9, v10, v11
             case center
         }
         
@@ -816,6 +821,9 @@ public extension Hexagon {
         
         // Corners
         public let v0, v1, v2, v3, v4, v5: Vector
+        
+        // Edges
+        public let v6, v7, v8, v9, v10, v11: Vector
         
         /// Creates a stencil from the six corner vertices of the hexagon.
         ///
@@ -839,11 +847,17 @@ public extension Hexagon {
             self.v3 = v3
             self.v4 = v4
             self.v5 = v5
+            self.v6 = v0.mid(v1)
+            self.v7 = v1.mid(v2)
+            self.v8 = v2.mid(v3)
+            self.v9 = v3.mid(v4)
+            self.v10 = v4.mid(v5)
+            self.v11 = v5.mid(v0)
         }
         
         /// The vertices of a division of the stencil.
         ///
-        /// Each division is a triangle formed by the centre and two adjacent corners.
+        /// Each division is one of the twelve triangles that subdivide the stencil.
         ///
         /// - Parameter division: The division to look up.
         /// - Returns: The vertices that make up the division.
@@ -855,12 +869,18 @@ public extension Hexagon {
             
             switch division {
                 
-            case .d0: [.center, .v0, .v1]
-            case .d1: [.center, .v1, .v2]
-            case .d2: [.center, .v2, .v3]
-            case .d3: [.center, .v3, .v4]
-            case .d4: [.center, .v4, .v5]
-            case .d5: [.center, .v5, .v0]
+            case .d0: [.center, .v0, .v6]
+            case .d1: [.center, .v6, .v1]
+            case .d2: [.center, .v1, .v7]
+            case .d3: [.center, .v7, .v2]
+            case .d4: [.center, .v2, .v8]
+            case .d5: [.center, .v8, .v3]
+            case .d6: [.center, .v3, .v9]
+            case .d7: [.center, .v9, .v4]
+            case .d8: [.center, .v4, .v10]
+            case .d9: [.center, .v10, .v5]
+            case .d10: [.center, .v5, .v11]
+            case .d11: [.center, .v11, .v0]
             }
         }
         
@@ -882,6 +902,12 @@ public extension Hexagon {
             case .v3: v3
             case .v4: v4
             case .v5: v5
+            case .v6: v6
+            case .v7: v7
+            case .v8: v8
+            case .v9: v9
+            case .v10: v10
+            case .v11: v11
             case .center: center
             }
         }
