@@ -1,6 +1,6 @@
 # Coordinate System
 
-Deltille describes every point in grid space with three integer components, `x`, `y` and `z`. Concrete types enforce an invariant on the sum of the components, which keeps the coordinate space compact and the math deterministic.
+Deltille describes every point in grid space with three integer components, `x`, `y` and `z`. Concrete types must satisy an invariant on the sum of the components which keeps the coordinate space compact and the math deterministic.
 
 ## Invariants
 

@@ -13,7 +13,7 @@ import Foundation
 /// A point in integer grid space.
 ///
 /// Every grid-space type in Deltille is described by three integer components, `x`, `y` and `z`.
-/// Concrete types enforce an invariant on the sum of the components:
+/// Concrete types must satisy an invariant on the sum of the components:
 ///
 /// - Hexagon centres: `x + y + z == 0`
 /// - Hexagon corners: `x + y + z == 1` or `x + y + z == -1`

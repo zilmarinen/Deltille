@@ -33,7 +33,7 @@ let chunk = hexagon.transpose(.tile, .chunk)
 let tile = chunk.transpose(.chunk, .tile)
 ```
 
-Collections of tiles can be transposed as a whole with `Collection.transpose(_:_:)` and `Collection.unique(_:_:)`.
+Collections of tiles can be transposed as a whole with `Collection.transpose(_:_:)`.
 
 ## Sieves and Stencils
 
