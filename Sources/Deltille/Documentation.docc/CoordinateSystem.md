@@ -1,16 +1,16 @@
 # Coordinate System
 
-Deltille describes every point in grid space with three integer components, `x`, `y` and `z`. Concrete types must satisy an invariant on the sum of the components which keeps the coordinate space compact and the math deterministic.
+Deltille describes every point in grid space with three integer components, `x`, `y` and `z`. Concrete types must satisfy an invariant on the sum of the components which keeps the coordinate space compact and the math deterministic.
 
 ## Invariants
 
 | Type | Invariant |
 |---|---|
 | Hexagon centre | `x + y + z == 0` |
-| Hexagon corner | `x + y + z == 1` or `x + y + z == -1` |
+| Hexagon vertex | `x + y + z == 1` or `x + y + z == -1` |
 | Triangle centre (pointy) | `x + y + z == 0` |
 | Triangle centre (flat) | `x + y + z == -1` |
-| Triangle corner | `x + y + z == 1` |
+| Triangle vertex | `x + y + z == 1` |
 
 Use ``Coordinate/equalToZero``, ``Coordinate/equalToOne`` and ``Coordinate/equalToNegativeOne`` to validate a coordinate against the invariant of the type it belongs to.
 

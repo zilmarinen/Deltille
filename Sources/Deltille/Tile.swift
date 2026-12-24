@@ -193,7 +193,7 @@ public protocol Tile: Coordinate, Rotatable {
     /// - Returns: The child tile at the finer scale.
     ///
     /// ```swift
-    /// let tile = chunk.transpose(.chunk, .tile)
+    /// let tile = chunk.child(2)
     /// ```
     func child(_ size: Int) -> Self
     
@@ -203,7 +203,7 @@ public protocol Tile: Coordinate, Rotatable {
     /// - Returns: The parent tile at the coarser scale.
     ///
     /// ```swift
-    /// let chunk = hexagon.transpose(.tile, .chunk)
+    /// let chunk = hexagon.parent(2)
     /// ```
     func parent(_ size: Int) -> Self
     

@@ -1,5 +1,5 @@
 [![Platforms](https://img.shields.io/badge/platforms-iOS%20|%20Mac-lightgray.svg)]()
-[![Swift 6.2](https://img.shields.io/badge/swift-6.2-red.svg?style=flat)](https://developer.apple.com/swift)
+[![Swift 6.4](https://img.shields.io/badge/swift-6.4-red.svg?style=flat)](https://developer.apple.com/swift)
 [![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-red?style=flat)](https://www.swift.org/documentation/package-manager/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
@@ -36,7 +36,7 @@ By supporting both grid types in a unified API, Deltille lets you take advantage
 
 - **Neighbour & Vertex Navigation**
   - Convenient methods for traversing edge neighbours and corner vertices
-  - Determine Manhattan distance between tiles in grid space
+  - Determine the distance between tiles in grid space
 
 - **Scaling & Transformations**
   - Built-in support for scaling grid space and handling math such as subdivision and tessellation
@@ -58,7 +58,7 @@ To install using Swift Package Manager, add this to the `dependencies:` section 
 
 ### Requirements
 
-- Swift 6.2+
+- Swift 6.4+
 - macOS 15+ / iOS 17+
 
 ### Dependencies
@@ -68,16 +68,16 @@ To install using Swift Package Manager, add this to the `dependencies:` section 
 
 ## Usage
 
-Deltille defines a `Tile` archetype to which both `Triangle` and `Hexagon` conform, providing high-level utility methods for grid-based operations. Each `Tile` type defines a `Vertex` array representing positions in grid space.
+Deltille defines a `Tile` archetype to which both `Triangle` and `Hexagon` conform, providing high-level utility methods for grid-based operations. Each `Tile` type defines a `Vertex` type representing positions in grid space.
 
 ### Triangles & Hexagons
 
-Both `Triangle` and `Hexagon` `Tile` types can be used to model vertex positions along the `xz` plane of a triangular/hexagonal lattice.
+Both `Triangle` and `Hexagon` `Tile` types model positions on a triangular or hexagonal lattice, projected onto the `xz` plane of world space.
 
 ```swift
 let triangle = Triangle.zero
 
-let adjacent = Triangle(0, 1, -1)
+let adjacent = Triangle(-1, 0, 0)
 ```
 
 ```swift
@@ -113,7 +113,7 @@ let tiles = vertices.tiles
 Vertices can be translated to and from constrained grid sizes using the `Scale` types:
 
 - `.tile` — A single tile
-- `.chunk` — A collection of 7 hexagon tiles or 16 triangle tiles
+- `.chunk` — A collection of 19 hexagon tiles or 16 triangle tiles
 - `.region` — A grouping of 7 hexagon chunks or 16 triangle chunks
 
 ```swift
@@ -124,10 +124,10 @@ let vertex = hexagon.vertex(.c0, .chunk)
 
 ### Stencils & Sieves
 
-Both a `Stencil` or `Sieve` can be used to subdivide a triangle into individual sub-triangles mapped to a specific grid scale:
+Both a `Stencil` or `Sieve` can be used to subdivide a tile into smaller tiles mapped to a specific grid scale:
 
-- `Stencil` defines a discrete set of subdivided triangles and their vertices in world space
-- `Sieve` calculates a dynamic range of subdivided triangles and their vertices in grid space
+- `Stencil` describes the subdivision as a geometric representation in world space
+- `Sieve` describes the same subdivision as a set of tiles and vertices in grid space
 
 ```swift
 let stencil = triangle.stencil(.tile)
@@ -160,8 +160,7 @@ let rotated = hexagon.rotate(.init(-1))
 A `Footprint` defines a collection of tiles which can be intersected and rotated around a given origin.
 
 ```swift
-let tiles: [Triangle] = [.zero,
-                         -.unitX,
+let tiles: [Triangle] = [-.unitX,
                          -.unitY,
                          -.unitZ]
 

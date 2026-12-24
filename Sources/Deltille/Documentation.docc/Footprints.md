@@ -10,7 +10,7 @@ let tiles: [Triangle] = [-.unitX,
 let footprint = Triangle.Footprint(.zero, tiles)
 ```
 
-The tiles passed to the initializer are interpreted as offsets from the origin and stored as absolute positions. For a ``Triangle``, the offsets are interpreted relative to the orientation of the origin. An offset of zero is ignored, so ``Footprint/tiles`` never contains the origin.
+The tiles passed to the initializer are interpreted as offsets from the origin and stored as absolute positions. For a flat ``Triangle`` origin, the offsets are negated before being applied. An offset of zero is ignored, so ``Footprint/tiles`` never contains the origin.
 
 ## Operations
 

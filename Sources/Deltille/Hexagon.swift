@@ -868,7 +868,7 @@ public extension Hexagon {
         /// - Returns: The vertices that make up the division.
         ///
         /// ```swift
-        /// let vertices = stencil.division(.d0) // [.center, .v0, .v1]
+        /// let vertices = stencil.division(.d0) // [.center, .v0, .v6]
         /// ```
         public func division(_ division: Division) -> [Vertex] {
             
@@ -963,7 +963,7 @@ public extension Hexagon {
     /// vertices.
     ///
     /// ```swift
-    /// let vertex = Hexagon.Vertex(1, 0, -1)
+    /// let vertex = Hexagon.Vertex(1, 0, 0)
     ///
     /// let hexagons = vertex.tiles // 3 hexagons
     /// let vertices = vertex.vertices // 3 vertices

@@ -15,7 +15,7 @@ import Foundation
 ///
 /// - ``tile`` — a single tile
 /// - ``chunk`` — a collection of tiles (19 for a ``Hexagon``, 16 for a ``Triangle``)
-/// - ``region`` — a collection of chunks (133 for a ``Hexagon``, 256 for a ``Triangle``)
+/// - ``region`` — a collection of chunks (7 for a ``Hexagon``, 16 for a ``Triangle``)
 ///
 /// ```swift
 /// let scale: Scale = .chunk
