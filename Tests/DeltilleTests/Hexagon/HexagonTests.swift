@@ -459,6 +459,34 @@ struct HexagonTests {
         #expect(hexagon.corner(.zero) == nil)
     }
     
+    // MARK: Size
+    
+    @Test
+    func sizeForScale() {
+        
+        #expect(Hexagon.size(for: .tile) == 1)
+        
+        #expect(Hexagon.size(for: .chunk) == 3)
+        
+        #expect(Hexagon.size(for: .region) == 7)
+    }
+    
+    // MARK: Child / Parent
+    
+    @Test
+    func childParentRoundTrip() {
+        
+        // The parent of the centre tile of each chunk is the chunk itself
+        let chunks: Set<Hexagon> = [.init(3, -2, -1),
+                                    .init(3, -3, 0),
+                                    .init(4, -3, -1)]
+        
+        for chunk in chunks {
+            
+            #expect(chunk.child(2).parent(2) == chunk)
+        }
+    }
+    
     // MARK: Transposing
     
     @Test

@@ -1,16 +1,16 @@
 # Coordinate System
 
-Deltille describes every point in grid space with three integer components, `x`, `y` and `z`. Concrete types enforce an invariant on the sum of the components, which keeps the coordinate space compact and the math deterministic.
+Deltille describes every point in grid space with three integer components, `x`, `y` and `z`. Concrete types must satisfy an invariant on the sum of the components which keeps the coordinate space compact and the math deterministic.
 
 ## Invariants
 
 | Type | Invariant |
 |---|---|
 | Hexagon centre | `x + y + z == 0` |
-| Hexagon corner | `x + y + z == 1` or `x + y + z == -1` |
+| Hexagon vertex | `x + y + z == 1` or `x + y + z == -1` |
 | Triangle centre (pointy) | `x + y + z == 0` |
 | Triangle centre (flat) | `x + y + z == -1` |
-| Triangle corner | `x + y + z == 1` |
+| Triangle vertex | `x + y + z == 1` |
 
 Use ``Coordinate/equalToZero``, ``Coordinate/equalToOne`` and ``Coordinate/equalToNegativeOne`` to validate a coordinate against the invariant of the type it belongs to.
 
@@ -48,6 +48,6 @@ x_world = (sqrt(3) / 2 * y - sqrt(3) / 2 * z) * lattice
 z_world = (x - 0.5 * y - 0.5 * z) * lattice
 ```
 
-Hexagons and triangles swap the `x` and `z` axes to align with their respective orientations. Use `Vector.init(_:Hexagon.Vertex,_)` and `Vector.init(_:Triangle.Vertex,_)` to perform the conversion, or the convenience methods ``Hexagon/Vertex/vector(_:)`` and ``Triangle/Vertex/vector(_:)``.
+Hexagons and triangles swap the `x` and `z` axes to align with their respective orientations. Use ``Vector.init(_:Hexagon.Vertex,_)`` and ``Vector.init(_:Triangle.Vertex,_)`` to perform the conversion, or the convenience methods ``Hexagon/Vertex/vector(_:)`` and ``Triangle/Vertex/vector(_:)``.
 
 To convert a world-space vector back to grid space, use the initializers ``Hexagon/init(_:_:)`` and ``Triangle/init(_:_:)``.

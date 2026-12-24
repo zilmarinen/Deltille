@@ -13,12 +13,12 @@ import Foundation
 /// A point in integer grid space.
 ///
 /// Every grid-space type in Deltille is described by three integer components, `x`, `y` and `z`.
-/// Concrete types enforce an invariant on the sum of the components:
+/// Concrete types must satisfy an invariant on the sum of the components:
 ///
 /// - Hexagon centres: `x + y + z == 0`
-/// - Hexagon corners: `x + y + z == 1` or `x + y + z == -1`
+/// - Hexagon vertices: `x + y + z == 1` or `x + y + z == -1`
 /// - Triangle centres: `x + y + z == 0` (pointy) or `x + y + z == -1` (flat)
-/// - Triangle corners: `x + y + z == 1`
+/// - Triangle vertices: `x + y + z == 1`
 ///
 /// Use ``equalToZero``, ``equalToOne`` and ``equalToNegativeOne`` to validate a coordinate
 /// against the invariant of the type it belongs to.
@@ -85,7 +85,8 @@ public protocol Coordinate: Codable, Equatable, Hashable, Identifiable, Sendable
     /// - Returns: The distance between the two coordinates.
     ///
     /// ```swift
-    /// let distance = Hexagon(1, -1, 0).distance(.zero) // 1
+    /// let manhattan = Triangle(1, -1, 0).distance(.zero) // 2
+    /// let hexagonal = Hexagon(1, -1, 0).distance(.zero) // 1
     /// ```
     func distance(_ other: Self) -> Int
 }

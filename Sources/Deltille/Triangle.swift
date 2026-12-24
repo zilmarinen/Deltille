@@ -401,7 +401,7 @@ public extension Triangle {
     ///
     /// The triangles passed to the initializer are interpreted as offsets from the origin and
     /// stored as absolute positions. For a flat origin, the offsets are negated before being
-    /// applied.
+    /// applied. An offset of zero is ignored, so `tiles` never contains the origin.
     ///
     /// ```swift
     /// let origin = Triangle.zero
@@ -417,9 +417,11 @@ public extension Triangle {
         public let origin: Triangle
         
         /// The triangles that make up the footprint, excluding the origin.
-        public let tiles: [Triangle]
+        public let tiles: Set<Triangle>
         
         /// Creates a footprint from an origin and a list of triangle offsets.
+        ///
+        /// Offsets that map to the origin are ignored, so `tiles` never contains the origin.
         ///
         /// - Parameters:
         ///   - origin: The triangle that anchors the footprint.
@@ -428,10 +430,12 @@ public extension Triangle {
                     _ tiles: [Triangle]) {
             
             self.origin = origin
-            self.tiles = tiles.map {
+            self.tiles = Set(tiles.compactMap {
                 
-                origin + (origin.isPointy ? $0 : -$0)
-            }
+                let tile = origin + (origin.isPointy ? $0 : -$0)
+                
+                return tile == origin ? nil : tile
+            })
         }
         
         /// Rotates the footprint around its origin.

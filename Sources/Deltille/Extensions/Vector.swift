@@ -45,7 +45,7 @@ public extension Vector {
     /// `y` set to zero.
     ///
     /// ```swift
-    /// let vertex = Hexagon.Vertex(1, 0, -1)
+    /// let vertex = Hexagon.Vertex(1, 0, 0)
     /// let vector = Vector(vertex, 1.0)
     /// ```
     ///

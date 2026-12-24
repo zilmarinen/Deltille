@@ -193,7 +193,7 @@ public protocol Tile: Coordinate, Rotatable {
     /// - Returns: The child tile at the finer scale.
     ///
     /// ```swift
-    /// let tile = chunk.transpose(.chunk, .tile)
+    /// let tile = chunk.child(2)
     /// ```
     func child(_ size: Int) -> Self
     
@@ -203,7 +203,7 @@ public protocol Tile: Coordinate, Rotatable {
     /// - Returns: The parent tile at the coarser scale.
     ///
     /// ```swift
-    /// let chunk = hexagon.transpose(.tile, .chunk)
+    /// let chunk = hexagon.parent(2)
     /// ```
     func parent(_ size: Int) -> Self
     
@@ -471,23 +471,5 @@ public extension Collection where Element: Tile, Element.V: Vertex {
             $0.transpose(from,
                          to)
         })
-    }
-    
-    /// The unique tiles of the collection transposed between two scales.
-    ///
-    /// - Parameters:
-    ///   - from: The scale of the tiles.
-    ///   - to: The scale to transpose the tiles to.
-    /// - Returns: The set of unique tiles at the target scale.
-    ///
-    /// ```swift
-    /// let tiles: [Hexagon] = [.zero, .unitX]
-    /// let chunks = tiles.unique(.tile, .chunk)
-    /// ```
-    func unique(_ from: Scale,
-                _ to: Scale) -> Set<Element> {
-        
-        Set(transpose(from,
-                      to))
     }
 }

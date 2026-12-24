@@ -33,6 +33,8 @@ let rotated = hexagon.rotate(.clockwise)
 A ``Footprint`` is rotated around its own origin, not the world origin. Each tile is converted to an offset from the origin, rotated, and converted back to an absolute position.
 
 ```swift
+let tiles: [Triangle] = [-.unitX, -.unitY, -.unitZ]
+
 let footprint = Triangle.Footprint(.zero, tiles)
 
 let rotated = footprint.rotate(.init(-1))

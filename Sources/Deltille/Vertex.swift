@@ -15,7 +15,7 @@ import Euclid
 /// are adjacent to it, which makes it possible to traverse the lattice.
 ///
 /// ```swift
-/// let vertex = Hexagon.Vertex(1, 0, -1)
+/// let vertex = Hexagon.Vertex(1, 0, 0)
 ///
 /// let tiles = vertex.tiles // 3 hexagons
 /// let vertices = vertex.vertices // 3 vertices
@@ -50,8 +50,8 @@ public extension Collection where Element: Vertex, Element.T: Tile {
     /// - Returns: The set of unique tiles adjacent to each vertex in the collection.
     ///
     /// ```swift
-    /// let vertices: [Hexagon.Vertex] = [Hexagon.Vertex(1, 0, -1),
-    ///                                   Hexagon.Vertex(0, 1, -1)]
+    /// let vertices: [Hexagon.Vertex] = [Hexagon.Vertex(1, 0, 0),
+    ///                                   Hexagon.Vertex(0, 1, 0)]
     /// let tiles = vertices.tiles
     /// ```
     var tiles: Set<Element.T> {

@@ -110,22 +110,4 @@ struct TileTests {
         #expect(bounds.max.z.isEqual(to: expected.max.z * 2.0,
                                      withPrecision: precision))
     }
-    
-    // MARK: Unique
-    
-    @Test
-    func uniqueTransposesAndDeduplicates() {
-        
-        let tiles: [Hexagon] = [.init(14, -3, -11),
-                                .init(15, -4, -11),
-                                .init(15, -3, -12),
-                                .init(14, -3, -11)]
-        
-        let chunks: Set<Hexagon> = [.init(3, -2, -1),
-                                    .init(3, -3, 0),
-                                    .init(4, -3, -1)]
-        
-        #expect(tiles.unique(.tile,
-                             .chunk) == chunks)
-    }
 }
