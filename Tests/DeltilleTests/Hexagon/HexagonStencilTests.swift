@@ -104,27 +104,51 @@ struct HexagonStencilTests {
         
         #expect(stencil.division(.d0) == [.center,
                                           .v0,
-                                          .v1])
+                                          .v6])
         
         #expect(stencil.division(.d1) == [.center,
-                                          .v1,
-                                          .v2])
+                                          .v6,
+                                          .v1])
         
         #expect(stencil.division(.d2) == [.center,
-                                          .v2,
-                                          .v3])
+                                          .v1,
+                                          .v7])
         
         #expect(stencil.division(.d3) == [.center,
-                                          .v3,
-                                          .v4])
+                                          .v7,
+                                          .v2])
         
         #expect(stencil.division(.d4) == [.center,
-                                          .v4,
-                                          .v5])
+                                          .v2,
+                                          .v8])
         
         #expect(stencil.division(.d5) == [.center,
-                                          .v5,
-                                          .v0])
+                                          .v8,
+                                          .v3])
+        
+        #expect(stencil.division(.d6) == [.center,
+                                          .v3,
+                                          .v9])
+        
+        #expect(stencil.division(.d7) == [.center,
+                                          .v9,
+                                          .v4])
+        
+        #expect(stencil.division(.d8) == [.center,
+                                          .v4,
+                                          .v10])
+        
+        #expect(stencil.division(.d9) == [.center,
+                                          .v10,
+                                          .v5])
+        
+        #expect(stencil.division(.d10) == [.center,
+                                           .v5,
+                                           .v11])
+        
+        #expect(stencil.division(.d11) == [.center,
+                                           .v11,
+                                           .v0])
     }
     
     // MARK: Vertex Lookup
