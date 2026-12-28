@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fix hexagon vertex winding order to match triangles, so tile face normals point along +y
+- Update hexagon edge neighbour offsets to match the corrected vertex winding
 - Add `tiles` property for collections of `Vertex` to return the unique tiles adjacent to every vertex
 - Add `center` method for `Tile` to return the world-space centre of a tile at a given scale
 - Change `Footprint.tiles` and `Footprint.footprint` from arrays to sets
