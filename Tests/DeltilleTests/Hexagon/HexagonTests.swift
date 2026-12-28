@@ -374,12 +374,12 @@ struct HexagonTests {
         
         let hexagon = Hexagon(2, -1, -1)
         
-        let tiles: OrderedSet<Hexagon> = [.init(3, -1, -2),
-                                          .init(2, 0, -2),
-                                          .init(1, 0, -1),
-                                          .init(1, -1, 0),
+        let tiles: OrderedSet<Hexagon> = [.init(3, -2, -1),
                                           .init(2, -2, 0),
-                                          .init(3, -2, -1)]
+                                          .init(1, -1, 0),
+                                          .init(1, 0, -1),
+                                          .init(2, 0, -2),
+                                          .init(3, -1, -2)]
         
         let neighbours = OrderedSet(hexagon.edges.map {
             
@@ -399,11 +399,11 @@ struct HexagonTests {
         let hexagon = Hexagon(-3, 2, 1)
         
         let vertices: OrderedSet<Vertex> = [.init(-2, 2, 1),
-                                            .init(-3, 2, 0),
-                                            .init(-3, 3, 1),
-                                            .init(-4, 2, 1),
+                                            .init(-3, 1, 1),
                                             .init(-3, 2, 2),
-                                            .init(-3, 1, 1)]
+                                            .init(-4, 2, 1),
+                                            .init(-3, 3, 1),
+                                            .init(-3, 2, 0)]
         
         let hexagonCorners = OrderedSet(vertices.map {
             
@@ -432,11 +432,11 @@ struct HexagonTests {
         let hexagon = Hexagon(5, -3, -2)
         
         let vertices: OrderedSet<Vertex> = [.init(22, 1, -21),
-                                            .init(18, 2, -22),
-                                            .init(17, 3, -18),
-                                            .init(16, -1, -17),
+                                            .init(21, -3, -20),
                                             .init(20, -2, -16),
-                                            .init(21, -3, -20)]
+                                            .init(16, -1, -17),
+                                            .init(17, 3, -18),
+                                            .init(18, 2, -22)]
         
         let hexagonCorners = OrderedSet(vertices.map {
             
@@ -639,5 +639,47 @@ struct HexagonTests {
         #expect(sieve.tiles.count == 133)
         #expect(sieve.vertices.count == 312)
         #expect(sieve.tiles.contains(hexagon))
+    }
+    
+    // MARK: Winding
+    
+    @Test
+    func hexagonVerticesWindClockwise() {
+        
+        // A mesh built from `vertices()` relies on the corners of a tile winding in a
+        // consistent direction. The corners of a hexagon, in corner order, must wind clockwise
+        // on the xz plane — the same direction as a ``Triangle`` — so the face normal points
+        // along +y. A negative signed area corresponds to this clockwise winding.
+        
+        func signedArea(_ points: [Vector]) -> Double {
+            
+            var sum = 0.0
+            
+            for i in points.indices {
+                
+                let p0 = points[i]
+                let p1 = points[(i + 1) % points.count]
+                
+                sum += p0.x * p1.z - p1.x * p0.z
+            }
+            
+            return sum / 2.0
+        }
+        
+        for scale in [Scale.tile, .chunk, .region] {
+            
+            for hexagon in [Hexagon.zero,
+                            .init(5, -3, -2),
+                            .init(-3, 2, 1)] {
+                
+                let points = hexagon.corners.map {
+                    
+                    hexagon.vertex($0,
+                                   scale).vector()
+                }
+                
+                #expect(signedArea(points) < 0.0)
+            }
+        }
     }
 }

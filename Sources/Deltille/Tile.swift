@@ -132,7 +132,7 @@ public protocol Tile: Coordinate, Rotatable {
     /// - Returns: The tile that shares the given edge.
     ///
     /// ```swift
-    /// let neighbour = hexagon.neighbour(.e0) // Hexagon(1, 0, -1)
+    /// let neighbour = hexagon.neighbour(.e0) // Hexagon(1, -1, 0)
     /// ```
     func neighbour(_ edge: E) -> Self
     

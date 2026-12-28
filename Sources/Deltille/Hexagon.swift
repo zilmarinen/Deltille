@@ -206,7 +206,7 @@ public extension Hexagon {
     ///
     /// ```swift
     /// let hexagon = Hexagon.zero
-    /// let neighbour = hexagon.neighbour(.e0) // Hexagon(1, 0, -1)
+    /// let neighbour = hexagon.neighbour(.e0) // Hexagon(1, -1, 0)
     /// ```
     func neighbour(_ edge: Edge) -> Hexagon {
         
@@ -214,27 +214,27 @@ public extension Hexagon {
             
         case .e0:
             
-            self + .unitX - .unitZ
+            self + .unitX - .unitY
             
         case .e1:
             
-            self + .unitY - .unitZ
+            self + .unitZ - .unitY
             
         case .e2:
             
-            self + .unitY - .unitX
+            self + .unitZ - .unitX
             
         case .e3:
             
-            self + .unitZ - .unitX
+            self + .unitY - .unitX
             
         case .e4:
             
-            self + .unitZ - .unitY
+            self + .unitY - .unitZ
             
         case .e5:
             
-            self + .unitX - .unitY
+            self + .unitX - .unitZ
         }
     }
     
@@ -272,11 +272,11 @@ public extension Hexagon {
             
         case .c1:
             
-            return origin - dz
+            return origin - dy
             
         case .c2:
             
-            return origin + dy
+            return origin + dz
             
         case .c3:
             
@@ -284,11 +284,11 @@ public extension Hexagon {
             
         case .c4:
             
-            return origin + dz
+            return origin + dy
             
         case .c5:
             
-            return origin - dy
+            return origin - dz
         }
     }
 }
